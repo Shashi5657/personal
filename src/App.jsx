@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Skills from "./components/Skills";
@@ -13,6 +14,8 @@ import CustomCursor from "./components/CustomCursor";
 import Loader from "./components/Loader";
 
 function App() {
+  const [chatOpen, setChatOpen] = useState(false);
+
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden">
       <Loader />
@@ -22,7 +25,7 @@ function App() {
       <Navbar />
 
       <main className="relative z-10 w-full">
-        <Home />
+        <Home onOpenChat={() => setChatOpen(true)} />
         <About />
         <Skills />
         <Experience />
@@ -30,7 +33,7 @@ function App() {
         <Contact />
       </main>
 
-      <ChatBot />
+      <ChatBot isOpen={chatOpen} setIsOpen={setChatOpen} />
       <Footer />
     </div>
   );

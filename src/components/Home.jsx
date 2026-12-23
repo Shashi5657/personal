@@ -15,6 +15,7 @@ import {
   SiPostgresql,
   SiAmazon,
 } from "react-icons/si";
+import { HiSparkles } from "react-icons/hi2";
 import profilePic from "../images/prof.jpg";
 import CV from "../images/Shashidhar_2yrs_Resume.pdf";
 import { EASE } from "../lib/motion";
@@ -51,7 +52,7 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
-const Home = () => {
+const Home = ({ onOpenChat }) => {
   const typed = useTypewriter(roles);
   const areaRef = useRef(null);
 
@@ -151,6 +152,25 @@ const Home = () => {
               <FiDownload /> Download CV
             </a>
           </motion.div>
+
+          <motion.button
+            variants={item}
+            type="button"
+            onClick={onOpenChat}
+            className="group mt-5 inline-flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
+          >
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-3)] text-lg text-black">
+              <HiSparkles />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-[var(--text)]">
+                Short on time? Ask my AI assistant
+              </span>
+              <span className="block text-xs text-[var(--text-muted)]">
+                Not a scripted bot: real AI that answers from my resume
+              </span>
+            </span>
+          </motion.button>
 
           <motion.div
             variants={item}

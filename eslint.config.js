@@ -34,4 +34,9 @@ export default [
       ],
     },
   },
+  {
+    files: ['netlify/**/*.mjs'],
+    ...js.configs.recommended,
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
+  },
 ]
