@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import {
+  FiCpu,
   FiDownload,
+  FiLayout,
   FiShield,
   FiCreditCard,
   FiRadio,
@@ -16,11 +18,21 @@ import { EASE, viewport } from "../lib/motion";
 
 const stats = [
   { to: 2, suffix: "+", label: "Years Experience" },
-  { to: 3, suffix: "+", label: "Companies" },
-  { to: 3, suffix: "+", label: "Projects Shipped" },
+  { to: 3, suffix: "", label: "Companies" },
+  { to: 6, suffix: "", label: "Professional Projects" },
 ];
 
 const strengths = [
+  {
+    icon: <FiCpu />,
+    title: "AI Agents & RAG",
+    desc: "LangGraph agents with RAG on Pinecone, source-backed answers, confidence scores & guardrails.",
+  },
+  {
+    icon: <FiLayout />,
+    title: "Modern Frontend",
+    desc: "Responsive React & Next.js apps with TypeScript, Redux, TanStack & reusable components.",
+  },
   {
     icon: <FiShield />,
     title: "Secure APIs & Auth",
@@ -55,7 +67,7 @@ const About = () => {
         <SectionHeading
           eyebrow="About Me"
           title="Engineering meets craft"
-          subtitle="Turning complex problems into reliable, high-performance products."
+          subtitle="Turning complex problems into reliable, AI-powered products."
         />
 
         <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
@@ -96,21 +108,25 @@ const About = () => {
                 <span className="text-[var(--text)]">2+ years</span> building
                 scalable, production-ready web applications using{" "}
                 <span className="text-[var(--text)]">
-                  Next.js, React, Node.js, Express, PostgreSQL, Sequelize &
-                  TypeScript
+                  Next.js, React, Node.js, Express, PostgreSQL & TypeScript
                 </span>
-                . I architect secure REST APIs, implement authentication with
-                AWS Cognito, integrate complex payment workflows with Stripe,
-                and build real-time apps with Socket.IO & Amazon Chime SDK.
+                . I also build AI products with{" "}
+                <span className="text-[var(--text)]">
+                  Python, FastAPI & LangGraph
+                </span>{" "}
+                — AI agents with RAG pipelines that answer from real data, with
+                sources, confidence scores and guardrails — and I'm currently
+                exploring GraphRAG.
               </p>
             </Reveal>
             <Reveal delay={1}>
               <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] md:text-lg">
-                Hands-on with deploying and managing cloud infrastructure on AWS
-                (EC2, RDS, VPC, ALB, PM2, IAM), with a strong grasp of scalable
-                architecture, state management with Redux, and modern frontend
-                practices. Passionate about reliable, high-performance software
-                — and always learning what's next.
+                Around that, I architect secure REST APIs with AWS Cognito,
+                integrate complex payment workflows with Stripe, build real-time
+                apps with Socket.IO & Amazon Chime SDK, and deploy and manage it
+                all on AWS (EC2, RDS, VPC, ALB, IAM). Passionate about reliable,
+                high-performance software — and always exploring what's next in
+                AI.
               </p>
             </Reveal>
 
@@ -164,7 +180,7 @@ const About = () => {
           initial="hidden"
           whileInView="show"
           viewport={viewport}
-          className="mt-20 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-20 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {strengths.map((s) => (
             <motion.div

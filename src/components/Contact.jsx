@@ -30,12 +30,14 @@ const socials = [
   { icon: <FiMail />, href: "mailto:sangepushashidhar@gmail.com", label: "Email" },
 ];
 
-const Field = ({ label, ...props }) => (
+const EMPTY_FORM = { name: "", email: "", message: "", "bot-field": "" };
+
+const Field = ({ label, textarea, ...props }) => (
   <label className="block">
     <span className="mb-2 block text-sm font-medium text-[var(--text-muted)]">
       {label}
     </span>
-    {props.textarea ? (
+    {textarea ? (
       <textarea
         {...props}
         className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-faint)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20"
@@ -50,19 +52,30 @@ const Field = ({ label, ...props }) => (
 );
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => {
-      setSent(false);
-      setFormData({ name: "", email: "", message: "" });
-    }, 2600);
+    setStatus("sending");
+    try {
+      // Handled by Netlify Forms; the matching static form lives in index.html
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "form-name": "contact", ...formData }).toString(),
+      });
+      if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
+      setFormData(EMPTY_FORM);
+      setStatus("sent");
+      setTimeout(() => setStatus("idle"), 4000);
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    }
   };
 
   return (
@@ -139,6 +152,7 @@ const Contact = () => {
 
           {/* Right: form */}
           <motion.form
+            name="contact"
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -146,6 +160,17 @@ const Contact = () => {
             transition={{ duration: 0.8, ease: EASE }}
             className="glow-border relative space-y-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8"
           >
+            {/* Honeypot: hidden from people, filled in by spam bots */}
+            <input
+              type="text"
+              name="bot-field"
+              value={formData["bot-field"]}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Field
                 label="Your Name"
@@ -178,13 +203,15 @@ const Contact = () => {
             />
             <button
               type="submit"
-              disabled={sent}
+              disabled={status === "sending" || status === "sent"}
               className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[var(--text)] px-6 py-3.5 font-semibold text-[var(--bg)] transition-transform hover:-translate-y-0.5 disabled:opacity-80"
             >
-              {sent ? (
+              {status === "sent" ? (
                 <>
                   <FiCheck /> Message sent!
                 </>
+              ) : status === "sending" ? (
+                "Sending..."
               ) : (
                 <>
                   Send Message
@@ -192,6 +219,15 @@ const Contact = () => {
                 </>
               )}
             </button>
+            {status === "error" && (
+              <p role="alert" className="text-sm text-red-400">
+                Sorry, your message couldn't be sent. Please email me at{" "}
+                <a href="mailto:sangepushashidhar@gmail.com" className="underline">
+                  sangepushashidhar@gmail.com
+                </a>
+                .
+              </p>
+            )}
           </motion.form>
         </div>
       </div>

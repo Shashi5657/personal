@@ -19,37 +19,37 @@
       })();
     </script>
 
-    <title>Shashidhar Sangepu | Full Stack Engineer</title>
+    <title>Shashidhar Sangepu | Full Stack & AI Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Shashidhar Sangepu, a Full Stack Engineer specializing in React, Next.js, Node.js, AWS, PostgreSQL, TypeScript and cloud infrastructure."
+      content="Portfolio of Shashidhar Sangepu, a Full Stack & AI Engineer building AI agents and RAG applications with Python, FastAPI and LangGraph, and full-stack products with React, Next.js, Node.js, PostgreSQL and AWS."
     />
 
     <meta
       name="keywords"
-      content="Shashidhar Sangepu, React Developer, Frontend Developer, JavaScript Developer, Web Developer Portfolio"
+      content="Shashidhar Sangepu, Full Stack Developer, AI Engineer, AI Agents, RAG, LangGraph, Python Developer, FastAPI, React Developer, Next.js, Node.js, PostgreSQL, AWS"
     />
     <meta name="author" content="Shashidhar Sangepu" />
     <meta
       property="og:title"
-      content="Shashidhar Sangepu | Frontend React Developer"
+      content="Shashidhar Sangepu | Full Stack & AI Engineer"
     />
     <meta
       property="og:description"
-      content="Official portfolio of Shashidhar Sangepu showcasing React projects and frontend skills."
+      content="Portfolio of Shashidhar Sangepu — AI agents, RAG applications and full-stack products built with Python, React, Next.js, Node.js and AWS."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://shashis-portfolio.netlify.app/" />
     <meta
       property="og:image"
-      content="https://your-portfolio-url.com/preview.png"
+      content="https://shashis-portfolio.netlify.app/programmer.png"
     />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Shashidhar Sangepu",
-        "jobTitle": "MERN Stack Developer",
+        "jobTitle": "Full Stack & AI Engineer",
         "url": "https://shashis-portfolio.netlify.app",
         "sameAs": [
           "https://github.com/Shashi5657",
@@ -59,6 +59,14 @@
     </script>
   </head>
   <body>
+    <!-- Static copy of the contact form so Netlify detects it at deploy time.
+         Field names must match src/components/Contact.jsx -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

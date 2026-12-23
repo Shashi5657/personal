@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  FaHtml5,
-  FaCss3Alt,
-  FaBootstrap,
   FaJs,
   FaReact,
   FaNodeJs,
@@ -20,11 +17,24 @@ import {
   SiAntdesign,
   SiRedux,
   SiSocketdotio,
+  SiPython,
+  SiFastapi,
+  SiLangchain,
+  SiNeo4J,
+  SiReactquery,
+  SiRedis,
+  SiStripe,
 } from "react-icons/si";
+import { TbDatabaseSearch, TbTopologyStar3, TbVector } from "react-icons/tb";
 import SectionHeading from "./ui/SectionHeading";
 import { EASE, viewport } from "../lib/motion";
 
 const skills = [
+  { name: "LangGraph", icon: <SiLangchain />, color: "#2dd4bf", level: 75, cat: "AI" },
+  { name: "RAG", icon: <TbDatabaseSearch />, color: "#a78bfa", level: 78, cat: "AI" },
+  { name: "GraphRAG", icon: <TbTopologyStar3 />, color: "#f472b6", level: 65, cat: "AI" },
+  { name: "Pinecone", icon: <TbVector />, color: "#60a5fa", level: 72, cat: "AI" },
+
   { name: "React.js", icon: <FaReact />, color: "#61dafb", level: 90, cat: "Frontend" },
   { name: "Next.js", icon: <SiNextdotjs />, color: "var(--text)", level: 85, cat: "Frontend" },
   { name: "TypeScript", icon: <SiTypescript />, color: "#3178c6", level: 80, cat: "Frontend" },
@@ -32,22 +42,25 @@ const skills = [
   { name: "Redux", icon: <SiRedux />, color: "#764abc", level: 85, cat: "Frontend" },
   { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#38bdf8", level: 90, cat: "Frontend" },
   { name: "Ant Design", icon: <SiAntdesign />, color: "#1677ff", level: 85, cat: "Frontend" },
-  { name: "HTML5", icon: <FaHtml5 />, color: "#e34f26", level: 95, cat: "Frontend" },
-  { name: "CSS3", icon: <FaCss3Alt />, color: "#1572b6", level: 90, cat: "Frontend" },
-  { name: "Bootstrap", icon: <FaBootstrap />, color: "#7952b3", level: 85, cat: "Frontend" },
+  { name: "React Query", icon: <SiReactquery />, color: "#ff4154", level: 82, cat: "Frontend" },
 
+  { name: "Python", icon: <SiPython />, color: "#4b8bbe", level: 75, cat: "Backend" },
+  { name: "FastAPI", icon: <SiFastapi />, color: "#009688", level: 75, cat: "Backend" },
   { name: "Node.js", icon: <FaNodeJs />, color: "#3c873a", level: 82, cat: "Backend" },
   { name: "Express.js", icon: <SiExpress />, color: "var(--text)", level: 82, cat: "Backend" },
   { name: "Socket.IO", icon: <SiSocketdotio />, color: "var(--text)", level: 78, cat: "Backend" },
+  { name: "Stripe", icon: <SiStripe />, color: "#635bff", level: 80, cat: "Backend" },
 
   { name: "PostgreSQL", icon: <SiPostgresql />, color: "#4169e1", level: 80, cat: "Databases" },
   { name: "MongoDB", icon: <SiMongodb />, color: "#47a248", level: 75, cat: "Databases" },
+  { name: "Redis", icon: <SiRedis />, color: "#ff4438", level: 72, cat: "Databases" },
+  { name: "Neo4j", icon: <SiNeo4J />, color: "#4581c3", level: 62, cat: "Databases" },
 
   { name: "AWS", icon: <FaAws />, color: "#ff9900", level: 78, cat: "Cloud & Tools" },
   { name: "Git", icon: <FaGit />, color: "#f05032", level: 88, cat: "Cloud & Tools" },
 ];
 
-const categories = ["All", "Frontend", "Backend", "Databases", "Cloud & Tools"];
+const categories = ["All", "AI", "Frontend", "Backend", "Databases", "Cloud & Tools"];
 
 const SkillCard = ({ skill }) => (
   <motion.div
@@ -99,7 +112,7 @@ const Skills = () => {
         <SectionHeading
           eyebrow="Tech Stack"
           title="Tools I build with"
-          subtitle="A full-stack toolkit spanning modern frontend, resilient backends, and cloud infrastructure."
+          subtitle="From AI agents and RAG pipelines to modern frontend, resilient backends, and cloud infrastructure."
         />
 
         {/* Filter pills */}

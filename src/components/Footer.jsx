@@ -25,8 +25,8 @@ const Footer = () => {
               Shashidhar<span className="text-[var(--accent)]">.</span>
             </a>
             <p className="mt-3 max-w-xs text-sm text-[var(--text-muted)]">
-              Full Stack Engineer building production-grade software with React,
-              Node.js and AWS.
+              Full Stack & AI Engineer building production-grade software with
+              React, Node.js, Python and AWS.
             </p>
           </div>
 

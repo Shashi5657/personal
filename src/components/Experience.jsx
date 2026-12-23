@@ -12,28 +12,71 @@ const experiences = [
     current: true,
     tech: [
       "Next.js",
-      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "RAG",
+      "Pinecone",
       "Node.js",
       "PostgreSQL",
-      "TypeScript",
       "AWS",
       "Stripe",
       "Socket.IO",
+      "Celery",
+      "Redis",
     ],
     points: [
-      "Developing and maintaining a scalable mental healthcare platform using Next.js, React, Node.js, Express, PostgreSQL, Sequelize and TypeScript.",
-      "Built secure REST APIs with AWS Cognito authentication, Google OAuth, role-based access control, rate limiting and Swagger documentation.",
-      "Integrated Stripe Payment Intents, Connect and Billing for appointment payments, expert payouts and subscription management.",
-      "Implemented real-time notifications, chat and audio/video consultations using Socket.IO and Amazon Chime SDK.",
-      "Designed and deployed production infrastructure on AWS — VPC, EC2, RDS, Application Load Balancer and PM2.",
-      "Architected Redux and Redux Persist for multi-role auth, session persistence, and multi-step booking workflows.",
-      "Built reusable UI with Formik, Yup, TanStack Table, Framer Motion and Recharts across Admin, Expert and User portals.",
+      {
+        project: "ScalexOps AI",
+        text: "Developed a multi-tenant AI support platform with Next.js, TypeScript, Python, FastAPI and PostgreSQL that drafts replies to Zendesk tickets for support teams to review and send.",
+      },
+      {
+        project: "ScalexOps AI",
+        text: "Built a LangGraph AI agent with a RAG pipeline on Pinecone, retrieving past resolutions and knowledge base content to generate replies with sources and confidence scores.",
+      },
+      {
+        project: "ScalexOps AI",
+        text: "Integrated Zendesk and Google Drive over OAuth, added AI guardrails against prompt injection and policy violations, and built live review and analytics dashboards.",
+      },
+      {
+        project: "QVD Vault",
+        text: "Developed a quality document management system for manufacturers with Next.js, Python, FastAPI and PostgreSQL, covering purchase order to customer delivery with role-based access, version history and audit trails.",
+      },
+      {
+        project: "QVD Vault",
+        text: "Implemented PDF package generation with Celery and Redis background jobs, plus an in-browser PDF.js viewer and real-time notifications.",
+      },
+      {
+        project: "Elite",
+        text: "Developed and maintained a full-stack mental healthcare platform using Next.js, React, Node.js, Express, PostgreSQL, Sequelize and TypeScript across Admin, Expert and User portals.",
+      },
+      {
+        project: "Elite",
+        text: "Built secure REST APIs with AWS Cognito authentication, Google OAuth, role-based access control, rate limiting and Swagger documentation.",
+      },
+      {
+        project: "Elite",
+        text: "Integrated Stripe Payment Intents, Connect and Billing for appointment payments, expert payouts and subscription management.",
+      },
+      {
+        project: "Elite",
+        text: "Implemented real-time notifications, chat and audio/video consultations using Socket.IO and Amazon Chime SDK.",
+      },
+      {
+        project: "Elite",
+        text: "Designed and deployed production infrastructure on AWS — VPC, EC2, RDS, Application Load Balancer and PM2.",
+      },
+      {
+        project: "Elite",
+        text: "Architected Redux and Redux Persist for multi-role auth, session persistence and multi-step booking, with reusable UI built on Formik, Yup, TanStack Table and Recharts.",
+      },
     ],
   },
   {
     company: "Cagen Technologies",
     role: "Full Stack Developer",
-    duration: "Jun 2024 - Feb 2026",
+    duration: "Jul 2024 - Feb 2026",
     tech: [
       "React",
       "Next.js",
@@ -44,8 +87,8 @@ const experiences = [
       "Redis",
     ],
     points: [
-      "Developed enterprise-grade web applications using React, Next.js, Node.js, Express, MongoDB, TypeScript and Ant Design.",
-      "Built scalable REST APIs with JWT authentication, role-based access control, Zod validation and Redis caching.",
+      "Developed enterprise applications for inspection management and municipal citizen services using React, Next.js, Node.js, Express, MongoDB, TypeScript and Ant Design.",
+      "Built 50+ REST APIs for registration, inspection, approval and certificate workflows with JWT authentication, role-based access control, Zod validation and Redis caching.",
       "Designed configuration-driven forms and reusable UI components, enabling rapid feature development with minimal code changes.",
       "Integrated Google Maps API for inspector location tracking, polygon mapping and real-time visualization.",
       "Automated certificate generation using Puppeteer, dynamically producing PDF documents from application data.",
@@ -120,7 +163,14 @@ const TimelineItem = ({ exp, index }) => {
               className="flex gap-3 text-sm leading-relaxed text-[var(--text-muted)]"
             >
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
-              {p}
+              <span>
+                {p.project && (
+                  <strong className="font-semibold text-[var(--text)]">
+                    {p.project}:{" "}
+                  </strong>
+                )}
+                {p.text ?? p}
+              </span>
             </li>
           ))}
         </ul>
@@ -140,7 +190,14 @@ const TimelineItem = ({ exp, index }) => {
                   className="mt-2.5 flex gap-3 text-sm leading-relaxed text-[var(--text-muted)]"
                 >
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
-                  {p}
+                  <span>
+                    {p.project && (
+                      <strong className="font-semibold text-[var(--text)]">
+                        {p.project}:{" "}
+                      </strong>
+                    )}
+                    {p.text ?? p}
+                  </span>
                 </li>
               ))}
             </motion.ul>
@@ -188,7 +245,7 @@ const Experience = () => {
         <SectionHeading
           eyebrow="Career"
           title="Where I've worked"
-          subtitle="Building production software across healthcare, enterprise and startup teams."
+          subtitle="Building production software across AI, healthcare, manufacturing and enterprise."
         />
 
         <div className="relative mt-16">

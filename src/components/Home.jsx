@@ -11,7 +11,7 @@ import {
   SiReact,
   SiNextdotjs,
   SiNodedotjs,
-  SiTypescript,
+  SiPython,
   SiPostgresql,
   SiAmazon,
 } from "react-icons/si";
@@ -21,10 +21,10 @@ import { EASE } from "../lib/motion";
 import useTypewriter from "../hooks/useTypewriter";
 
 const roles = [
-  "Full Stack Engineer",
+  "Full Stack & AI Engineer",
+  "AI Agent & RAG Developer",
   "React & Next.js Expert",
-  "Node.js Backend Developer",
-  "AWS Cloud Practitioner",
+  "Python & Node.js Developer",
 ];
 
 const floatingTech = [
@@ -32,7 +32,7 @@ const floatingTech = [
   { icon: <SiNextdotjs />, className: "-right-8 top-2", color: "var(--text)", delay: -2 },
   { icon: <SiNodedotjs />, className: "-left-10 bottom-16", color: "#3c873a", delay: -4 },
   { icon: <SiAmazon />, className: "-right-10 bottom-8", color: "#ff9900", delay: -1 },
-  { icon: <SiTypescript />, className: "right-8 -bottom-6", color: "#3178c6", delay: -3 },
+  { icon: <SiPython />, className: "right-8 -bottom-6", color: "#4b8bbe", delay: -3 },
   { icon: <SiPostgresql />, className: "left-6 -top-8", color: "#4169e1", delay: -5 },
 ];
 
@@ -124,9 +124,11 @@ const Home = () => {
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[var(--text-muted)] md:mx-0 md:text-lg"
           >
             I build{" "}
-            <span className="text-[var(--text)]">production-grade software</span> —
-            scalable full-stack applications with React, Next.js & Node.js,
-            backed by secure APIs, Stripe payments, and cloud infrastructure on
+            <span className="text-[var(--text)]">
+              AI-powered, production-grade software
+            </span>{" "}
+            — from LangGraph agents and RAG pipelines in Python to scalable
+            full-stack applications with React, Next.js & Node.js, deployed on
             AWS.
           </motion.p>
 

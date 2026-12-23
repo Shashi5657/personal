@@ -9,13 +9,17 @@ import { EASE } from "../lib/motion";
  */
 const getBotResponse = (msg) => {
   const m = msg.toLowerCase();
-  if (m.includes("hello") || m.includes("hi")) return "Hey there! 👋 Ask me about Shashidhar's skills, experience or projects.";
-  if (m.includes("skill")) return "Shashidhar works across React, Next.js, Node.js, PostgreSQL, TypeScript and AWS. Check the Skills section!";
+  if (/\b(hello|hi|hey)\b/.test(m)) return "Hey there! 👋 Ask me about Shashidhar's skills, experience or projects.";
+  if (/\b(ai|agents?|rag|graphrag|langgraph|llms?)\b/.test(m))
+    return "Shashidhar builds AI agents with Python, FastAPI and LangGraph, using RAG on Pinecone. See ScalexOps AI in the Experience section!";
+  if (m.includes("skill")) return "Shashidhar works across AI (LangGraph, RAG), Python, React, Next.js, Node.js, PostgreSQL, TypeScript and AWS. Check the Skills section!";
+  if (m.includes("experience") || m.includes("work"))
+    return "He's a Full Stack Developer at Scalex Technologies with 2+ years of experience. The Experience section has the details.";
   if (m.includes("project")) return "Head to the Projects section — each card has a live demo and a quick case study.";
   if (m.includes("contact") || m.includes("hire") || m.includes("email"))
     return "You can reach him via the Contact form below, or on LinkedIn / GitHub. 🚀";
   if (m.includes("help")) return "Sure! Try asking about skills, experience, projects or contact.";
-  return "I'm a lightweight demo assistant. Try asking about skills, projects or how to get in touch!";
+  return "I'm a lightweight demo assistant. Try asking about AI work, skills, projects or how to get in touch!";
 };
 
 const ChatBot = () => {
