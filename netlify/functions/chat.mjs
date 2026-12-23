@@ -1,14 +1,13 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { getStore } from "@netlify/blobs";
+import Groq from "groq-sdk";
 import { SYSTEM_PROMPT } from "../lib/profile.mjs";
 
-const MODEL = "claude-haiku-5-5";
+const MODEL = "openai/gpt-oss-20b";
 const MAX_MESSAGE_CHARS = 500;
 const MAX_REPLY_CHARS = 4000;
 const MAX_HISTORY = 8;
 
-// AI usage is paid from the same Netlify credits that keep the site online,
-// so this site-wide cap stops the chatbot from taking the portfolio down.
+// Site-wide cap that keeps usage inside Groq's free daily allowance.
 const DAILY_LIMIT = Number(process.env.CHAT_DAILY_LIMIT) || 40;
 
 const json = (body, status = 200) =>
@@ -55,35 +54,34 @@ export default async (req) => {
   if (!messages) return json({ error: "invalid_request" }, 400);
 
   try {
+    // Reads GROQ_API_KEY, and throws if it's missing. No retries: waiting out a
+    // rate limit could outlast the function, and visitors can simply ask again.
+    const client = new Groq({ timeout: 20_000, maxRetries: 0 });
+
     if (!(await reserveDailySlot())) return json({ error: "daily_limit" }, 429);
 
-    // Netlify's AI Gateway supplies the API key and base URL
-    const client = new Anthropic({ timeout: 20_000, maxRetries: 1 });
-    const response = await client.messages.create({
+    const completion = await client.chat.completions.create({
       model: MODEL,
-      max_tokens: 1000,
-      output_config: { effort: "low" },
-      system: SYSTEM_PROMPT,
-      messages,
+      max_completion_tokens: 1000,
+      reasoning_effort: "low",
+      include_reasoning: false,
+      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
     });
 
-    const reply = response.content
-      .filter((block) => block.type === "text")
-      .map((block) => block.text)
-      .join("")
-      .trim();
-    if (response.stop_reason === "refusal" || !reply) {
+    // The chat shows plain text, so drop any markdown bold the model adds
+    const reply = completion.choices[0]?.message?.content?.replaceAll("**", "").trim();
+    if (!reply) {
       return json({
         reply: "Sorry, I can't help with that. Ask me about Shashidhar's skills, experience or AI work!",
       });
     }
     return json({ reply });
   } catch (error) {
-    if (error instanceof Anthropic.RateLimitError) {
+    if (error instanceof Groq.RateLimitError) {
       console.error("Chat: AI rate limit reached");
       return json({ error: "busy" }, 429);
     }
-    if (error instanceof Anthropic.APIError) {
+    if (error instanceof Groq.APIError) {
       console.error(`Chat: AI request failed (${error.status}):`, error.message);
     } else {
       console.error("Chat: unexpected error:", error);
