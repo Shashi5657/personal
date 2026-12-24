@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Skills from "./components/Skills";
@@ -13,8 +13,13 @@ import AnimatedBackground from "./components/AnimatedBackground";
 import CustomCursor from "./components/CustomCursor";
 import Loader from "./components/Loader";
 
+// The game is downloaded only when somebody wants to play.
+const PlayMode = lazy(() => import("./components/PlayMode"));
+
 function App() {
   const [chatOpen, setChatOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const stop = useCallback(() => setPlaying(false), []);
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden">
@@ -22,7 +27,7 @@ function App() {
       <AnimatedBackground />
       <CustomCursor />
 
-      <Navbar />
+      <Navbar playing={playing} onPlay={() => setPlaying((on) => !on)} />
 
       <main className="relative z-10 w-full">
         <Home onOpenChat={() => setChatOpen(true)} />
@@ -33,7 +38,10 @@ function App() {
         <Contact />
       </main>
 
-      <ChatBot isOpen={chatOpen} setIsOpen={setChatOpen} />
+      <div className={playing ? "hidden" : ""}>
+        <ChatBot isOpen={chatOpen} setIsOpen={setChatOpen} />
+      </div>
+      <Suspense fallback={null}>{playing && <PlayMode onStop={stop} />}</Suspense>
       <Footer />
     </div>
   );

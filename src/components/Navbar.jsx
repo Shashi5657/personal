@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
+import { LuGamepad2 } from "react-icons/lu";
 import ThemeToggle from "./ThemeToggle";
 import { EASE } from "../lib/motion";
 
@@ -13,7 +14,7 @@ const navigationLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-const Navbar = () => {
+const Navbar = ({ playing, onPlay }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
@@ -108,6 +109,22 @@ const Navbar = () => {
           </ul>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={playing}
+              onClick={() => {
+                setIsOpen(false);
+                onPlay();
+              }}
+              className={`inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${
+                playing
+                  ? "border-[var(--accent)] text-[var(--accent)]"
+                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              }`}
+            >
+              <LuGamepad2 size={17} aria-hidden />
+              {playing ? "Stop" : <>Play<span className="hidden lg:-ml-1 lg:inline">this page</span></>}
+            </button>
             <ThemeToggle />
             <a
               href="#contact"
