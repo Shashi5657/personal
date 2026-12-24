@@ -1,307 +1,264 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiArrowUpRight, FiExternalLink, FiLayers, FiX } from "react-icons/fi";
-import project1 from "../images/recallrush.png";
-import project2 from "../images/image.png";
-import project3 from "../images/movies.png";
-import project4 from "../images/cart.png";
-import project5 from "../images/notes.png";
-import project6 from "../images/tenzies.png";
-import project7 from "../images/invest.png";
-import project8 from "../images/pomodoro.png";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+import answerLight from "../images/projects/clausewise-answer-light.webp";
+import answerDark from "../images/projects/clausewise-answer-dark.webp";
+import policiesLight from "../images/projects/clausewise-policies-light.webp";
+import policiesDark from "../images/projects/clausewise-policies-dark.webp";
+import homeLight from "../images/projects/clausewise-home-light.webp";
+import homeDark from "../images/projects/clausewise-home-dark.webp";
+import ticTacToe from "../images/projects/games-tic-tac-toe.webp";
+import mindGame from "../images/projects/games-mind.webp";
+import memoryGame from "../images/projects/games-memory.webp";
 import SectionHeading from "./ui/SectionHeading";
-import TiltCard from "./ui/TiltCard";
-import { EASE, viewport } from "../lib/motion";
+import Reveal from "./ui/Reveal";
+import { EASE } from "../lib/motion";
 
-const projects = [
-  {
-    title: "Recall Rush",
-    tagline: "Memory match game",
-    description: "Match pairs, remember locations, and beat the minimum moves against the clock.",
-    image: project1,
-    link: "https://recallrush.netlify.app/",
-    tech: ["React", "Vite", "CSS"],
-    featured: true,
-    problem: "Build a genuinely replayable memory game that rewards efficiency, not just luck.",
-    approach: "Grid state and card flips are driven by pure React state, with a move counter and timer that push players toward an optimal solution.",
-    features: ["Pair-matching engine", "Move & time tracking", "Minimum-moves challenge", "Responsive board"],
-  },
-  {
-    title: "Movies Dashboard",
-    tagline: "Streaming UI",
-    description: "A Movix-style homepage showcasing trending and popular movies and TV shows.",
-    image: project3,
-    link: "https://movix-ten-kappa.vercel.app/",
-    tech: ["React", "REST API", "Vercel"],
-    featured: true,
-    problem: "Present live, media-rich content in a fast, cinematic interface.",
-    approach: "Consumes a movie REST API with client-side data fetching, then renders trending and popular carousels with lazy-loaded imagery.",
-    features: ["Trending & popular feeds", "Media-rich cards", "Responsive layout", "Deployed on Vercel"],
-  },
-  {
-    title: "Pomodoro Timer",
-    tagline: "Productivity",
-    description: "A focus timer with work-time tracking and pause / reset controls.",
-    image: project8,
-    link: "https://time-chunker.netlify.app/",
-    tech: ["React", "Hooks"],
-    problem: "Help users work in focused intervals without fighting a clunky timer.",
-    approach: "Built around custom hooks managing interval state, session tracking and clean start/pause/reset transitions.",
-    features: ["Work-session tracking", "Pause / reset controls", "Minimal distraction-free UI"],
-  },
-  {
-    title: "Investment Calculator",
-    tagline: "Finance tool",
-    description: "Project investment growth from user inputs with a year-by-year breakdown.",
-    image: project7,
-    link: "https://investo-calci.netlify.app/",
-    tech: ["React", "Forms"],
-    problem: "Make compound-growth projections easy to understand at a glance.",
-    approach: "Controlled inputs feed a calculation model that outputs a live projection table as values change.",
-    features: ["Live input-driven results", "Year-by-year table", "Compound growth model"],
-  },
-  {
-    title: "Markdown Notes",
-    tagline: "Editor",
-    description: "A markdown notes app with a live preview pane and list view.",
-    image: project5,
-    link: "https://recallrush.netlify.app/",
-    tech: ["React", "LocalStorage"],
-    problem: "Write and organize notes in markdown with instant visual feedback.",
-    approach: "A split editor renders markdown to HTML in real time, with notes persisted locally.",
-    features: ["Live markdown preview", "List / detail view", "Local persistence"],
-  },
-  {
-    title: "Tenzies Game",
-    tagline: "Dice game",
-    description: "Roll the dice, freeze matches, and race to make every die the same value.",
-    image: project6,
-    link: "https://tennziess-game.netlify.app/",
-    tech: ["React", "State"],
-    problem: "Turn a simple dice mechanic into a satisfying win-condition loop.",
-    approach: "Dice are individually freezable pieces of state; a win check runs on every roll to detect completion.",
-    features: ["Freeze / re-roll mechanic", "Win detection", "Roll counter"],
-  },
-  {
-    title: "Tic-Tac-Toe",
-    tagline: "Classic game",
-    description: "Two players battle to align three symbols in a row.",
-    image: project2,
-    link: "https://tict-tact-toet.netlify.app/",
-    tech: ["React", "JavaScript"],
-    problem: "Implement clean turn logic and reliable win detection.",
-    approach: "Board state drives turn alternation and a winner-check across all winning lines.",
-    features: ["Two-player turns", "Win / draw detection", "Reset flow"],
-  },
-  {
-    title: "Add to Cart",
-    tagline: "E-commerce UI",
-    description: "A tidy shopping interface with add-to-cart interactions.",
-    image: project4,
-    link: "https://my-groceriiis.netlify.app/",
-    tech: ["React", "State"],
-    problem: "Model cart state cleanly with add / update interactions.",
-    approach: "Cart items live in centralized state with quantity handling and total calculation.",
-    features: ["Add-to-cart flow", "Quantity handling", "Live total"],
-  },
-];
+const clauseWise = {
+  live: "https://clausewise-ruby.vercel.app",
+  code: "https://github.com/Shashi5657/clausewise#readme",
+  tech: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL + pgvector", "RAG", "Docker"],
+  // Each view has a light and a dark picture, so it matches the theme of this site.
+  views: [
+    {
+      name: "The answer",
+      light: answerLight,
+      dark: answerDark,
+      alt: "ClauseWise answers whether knee surgery is covered, next to the policy page with the exact sentence highlighted",
+    },
+    {
+      name: "The policies",
+      light: policiesLight,
+      dark: policiesDark,
+      alt: "The ClauseWise library of health and term insurance policies",
+    },
+    {
+      name: "The home page",
+      light: homeLight,
+      dark: homeDark,
+      alt: "The ClauseWise home page: ask your policy, read the clause",
+    },
+  ],
+  steps: [
+    {
+      title: "Find",
+      text: "Several searches run together: by meaning, by rare words, and one that looks for waiting periods and exclusions.",
+    },
+    {
+      title: "Answer",
+      text: "The AI answers only from those clauses and must copy the exact words behind every point.",
+    },
+    {
+      title: "Check",
+      text: "Code looks for each quote in the policy itself. If it isn't there, the point is removed.",
+    },
+  ],
+};
 
-const ProjectCard = ({ project, index, onOpen }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 40 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={viewport}
-    transition={{ duration: 0.7, ease: EASE, delay: (index % 3) * 0.08 }}
-    className={project.featured ? "sm:col-span-2 lg:col-span-2" : ""}
-  >
-    <TiltCard className="spotlight glow-border group h-full overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)]">
-      <div className="relative overflow-hidden">
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${
-            project.featured ? "h-56 md:h-72" : "h-48"
-          }`}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-solid)] via-transparent to-transparent opacity-80" />
-        <span className="absolute left-4 top-4 rounded-full glass px-3 py-1 font-mono text-[11px] text-[var(--text)]">
-          {project.tagline}
-        </span>
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${project.title} live`}
-          className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full glass text-[var(--text)] opacity-0 transition-all duration-500 group-hover:opacity-100 hover:text-[var(--accent)]"
-        >
-          <FiArrowUpRight />
-        </a>
-      </div>
+const gameHub = {
+  live: "https://tict-tact-toet.netlify.app",
+  code: "https://github.com/Shashi5657/tic-tac-toe#readme",
+  tech: ["React", "React Router", "Framer Motion", "GSAP", "Vite"],
+  games: [
+    {
+      name: "Tic-Tac-Toe",
+      image: ticTacToe,
+      text: "The board, the turn and the winner all come from one list of moves.",
+    },
+    {
+      name: "Mind Game",
+      image: mindGame,
+      text: "Binary search finds your number from 1 to 100 in 7 guesses or fewer.",
+    },
+    {
+      name: "Memory Game",
+      image: memoryGame,
+      text: "Match pairs against a clock and a move limit, with five card themes.",
+    },
+  ],
+};
 
-      <div className="p-6">
-        <h3 className="font-display text-xl font-semibold text-[var(--text)]">
-          {project.title}
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-          {project.description}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-[var(--border)] bg-[var(--surface-hover)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-        <div className="mt-5 flex items-center gap-3">
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-          >
-            <FiExternalLink /> Live Demo
-          </a>
-          <span className="text-[var(--border-strong)]">•</span>
-          <button
-            onClick={() => onOpen(project)}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-          >
-            <FiLayers /> Case Study
-          </button>
-        </div>
-      </div>
-    </TiltCard>
-  </motion.div>
+const Links = ({ name, live, code }) => (
+  <div className="flex flex-wrap gap-3">
+    <a
+      href={live}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open ${name}`}
+      className="inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-5 py-2.5 text-sm font-semibold text-[var(--bg)] transition-transform hover:-translate-y-0.5"
+    >
+      Open it live <FiArrowUpRight aria-hidden />
+    </a>
+    <a
+      href={code}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} code and README on GitHub`}
+      className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 py-2.5 text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+    >
+      <FiGithub aria-hidden /> Code and README
+    </a>
+  </div>
 );
 
-const CaseStudyModal = ({ project, onClose }) => {
-  useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+const Tech = ({ items }) => (
+  <ul aria-label="Built with" className="flex flex-wrap gap-2">
+    {items.map((item) => (
+      <li
+        key={item}
+        className="rounded-md bg-[var(--surface-hover)] px-2.5 py-1 text-xs text-[var(--text-muted)]"
+      >
+        {item}
+      </li>
+    ))}
+  </ul>
+);
+
+const Screens = ({ views, live }) => {
+  const [current, setCurrent] = useState(0);
+  const view = views[current];
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
-      className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.98 }}
-        transition={{ duration: 0.4, ease: EASE }}
-        onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-solid)] shadow-2xl"
+    <div>
+      <a
+        href={live}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open ClauseWise"
+        className="relative block aspect-[8/5] overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-2)] shadow-2xl"
       >
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full glass text-[var(--text)] hover:text-[var(--accent)]"
-        >
-          <FiX />
-        </button>
-        <img src={project.image} alt={project.title} className="h-56 w-full object-cover" />
-        <div className="p-6 md:p-8">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-            {project.tagline}
-          </span>
-          <h3 className="mt-1 font-display text-2xl font-bold text-[var(--text)] md:text-3xl">
-            {project.title}
-          </h3>
-
-          <div className="mt-6 space-y-6">
-            <div>
-              <h4 className="mb-1.5 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                Problem
-              </h4>
-              <p className="text-[var(--text)]/90">{project.problem}</p>
-            </div>
-            <div>
-              <h4 className="mb-1.5 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                Approach
-              </h4>
-              <p className="text-[var(--text)]/90">{project.approach}</p>
-            </div>
-            <div>
-              <h4 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                Key Features
-              </h4>
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {project.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm text-[var(--text)]/90">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                Tech Stack
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-[var(--border)] bg-[var(--surface-hover)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition-transform hover:-translate-y-0.5"
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={view.name}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            className="absolute inset-0"
           >
-            Visit live project <FiArrowUpRight />
-          </a>
-        </div>
-      </motion.div>
-    </motion.div>
+            <img src={view.light} alt={view.alt} loading="lazy" className="h-full w-full object-cover dark:hidden" />
+            <img src={view.dark} alt={view.alt} loading="lazy" className="hidden h-full w-full object-cover dark:block" />
+          </motion.div>
+        </AnimatePresence>
+      </a>
+
+      <div role="group" aria-label="ClauseWise pictures" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+        {views.map(({ name }, i) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={i === current}
+            onClick={() => setCurrent(i)}
+            className={`py-2 text-sm font-medium transition-colors ${
+              i === current
+                ? "text-[var(--text)] shadow-[inset_0_-2px_0_var(--accent)]"
+                : "text-[var(--text-muted)] hover:text-[var(--text)]"
+            }`}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 };
 
-const Portfolio = () => {
-  const [active, setActive] = useState(null);
+const ClauseWise = () => (
+  <Reveal as="article" className="mt-16 md:mt-20">
+    <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
+      <Screens views={clauseWise.views} live={clauseWise.live} />
 
-  return (
-    <section id="portfolio" className="relative w-full px-6 py-24 md:px-16 md:py-32">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Selected Work"
-          title="Things I've built"
-          subtitle="A selection of applications and interactive experiences — click any card for a quick case study."
-        />
-
-        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} onOpen={setActive} />
-          ))}
+      <div>
+        <h3 className="font-display text-3xl font-bold text-[var(--text)] md:text-4xl">ClauseWise</h3>
+        <p className="mt-4 text-lg leading-relaxed text-[var(--text)]">
+          Ask an insurance policy a question in plain words. Get the answer, the page, and the exact
+          sentence that proves it.
+        </p>
+        <p className="mt-3 leading-relaxed text-[var(--text-muted)]">
+          It reads 15 real health and term policies from Indian insurers, or one you upload privately.
+          In 72 of 72 test questions, the search found the right clause.
+        </p>
+        <div className="mt-6">
+          <Tech items={clauseWise.tech} />
+        </div>
+        <div className="mt-8">
+          <Links name="ClauseWise" live={clauseWise.live} code={clauseWise.code} />
         </div>
       </div>
+    </div>
 
-      <AnimatePresence>
-        {active && <CaseStudyModal project={active} onClose={() => setActive(null)} />}
-      </AnimatePresence>
-    </section>
-  );
-};
+    <ol className="mt-12 grid gap-8 border-t border-[var(--border-strong)] pt-8 md:grid-cols-3 md:gap-10">
+      {clauseWise.steps.map(({ title, text }, i) => (
+        <li key={title}>
+          <h4 className="font-display text-lg font-semibold text-[var(--text)]">
+            <span className="text-[var(--accent)]">{i + 1}.</span> {title}
+          </h4>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </Reveal>
+);
+
+const GameHub = () => (
+  <Reveal
+    as="article"
+    className="mt-20 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 md:mt-28 md:p-10"
+  >
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="max-w-xl">
+        <h3 className="font-display text-3xl font-bold text-[var(--text)]">Game Hub</h3>
+        <p className="mt-3 leading-relaxed text-[var(--text-muted)]">
+          Three small games in one React app, with animated page changes and sound.
+        </p>
+        <div className="mt-5">
+          <Tech items={gameHub.tech} />
+        </div>
+      </div>
+      <Links name="Game Hub" live={gameHub.live} code={gameHub.code} />
+    </div>
+
+    <ul className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+      {gameHub.games.map(({ name, image, text }) => (
+        <li key={name} className="grid grid-cols-[6.5rem_1fr] items-center gap-4 sm:block">
+          <img
+            src={image}
+            alt={`${name} being played`}
+            loading="lazy"
+            className="aspect-[8/9] w-full rounded-2xl border border-[var(--border)] object-cover object-top"
+          />
+          <div className="sm:mt-4">
+            <h4 className="font-display font-semibold text-[var(--text)]">{name}</h4>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Reveal>
+);
+
+const Portfolio = () => (
+  <section id="portfolio" className="relative w-full px-6 py-24 md:px-16 md:py-32">
+    <div className="mx-auto max-w-6xl">
+      <SectionHeading
+        eyebrow="Projects"
+        title="Things I've built"
+        subtitle="Both are live. Open them, or read how they work on GitHub."
+      />
+      <ClauseWise />
+      <GameHub />
+      <Reveal className="mt-12 text-center">
+        <a
+          href="https://github.com/Shashi5657?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+        >
+          More code on my GitHub <FiArrowUpRight aria-hidden />
+        </a>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default Portfolio;

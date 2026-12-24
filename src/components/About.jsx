@@ -17,7 +17,7 @@ import Counter from "./ui/Counter";
 import { EASE, viewport } from "../lib/motion";
 
 const stats = [
-  { to: 2, suffix: "+", label: "Years Experience" },
+  { to: 3, suffix: "+", label: "Years Experience" },
   { to: 3, suffix: "", label: "Companies" },
   { to: 6, suffix: "", label: "Professional Projects" },
 ];
@@ -92,7 +92,7 @@ const About = () => {
               className="absolute -bottom-5 -right-3 glass-strong rounded-2xl border px-5 py-3 shadow-xl"
             >
               <div className="text-2xl font-bold text-gradient font-display">
-                <Counter to={2} suffix="+" />
+                <Counter to={3} suffix="+" />
               </div>
               <div className="text-xs text-[var(--text-muted)]">
                 Years building
@@ -105,7 +105,7 @@ const About = () => {
             <Reveal>
               <p className="text-base leading-relaxed text-[var(--text-muted)] md:text-lg">
                 Full Stack Developer with{" "}
-                <span className="text-[var(--text)]">2+ years</span> building
+                <span className="text-[var(--text)]">3+ years</span> building
                 scalable, production-ready web applications using{" "}
                 <span className="text-[var(--text)]">
                   Next.js, React, Node.js, Express, PostgreSQL & TypeScript
