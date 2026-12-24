@@ -36,7 +36,7 @@ Experience
 - React components and REST API integration for a payment integrations app.
 
 Personal projects
-- ClauseWise (live: clausewise-ruby.vercel.app, code: github.com/Shashi5657/clausewise). Ask a health or term insurance policy a question in plain words and get the answer with the page and the exact sentence that proves it. Covers 15 real policies from Indian insurers. Built with Next.js, TypeScript, Python, FastAPI, PostgreSQL with pgvector, and Docker. Code checks that each quote is really in the policy, and removes the point if it is not. It explains documents; it does not sell insurance or make coverage decisions.
+- PolicyPadho (live: policypadho.vercel.app, code: github.com/Shashi5657/policypadho). Ask a health or term insurance policy a question in plain words and get the answer with the page and the exact sentence that proves it. Covers 15 real policies from Indian insurers. Built with Next.js, TypeScript, Python, FastAPI, PostgreSQL with pgvector, and Docker. Code checks that each quote is really in the policy, and removes the point if it is not. It explains documents; it does not sell insurance or make coverage decisions.
 - Game Hub (live: tict-tact-toet.netlify.app, code: github.com/Shashi5657/tic-tac-toe). Three browser games in one React app: Tic-Tac-Toe for two players, a Mind Game that guesses your number with binary search, and a timed Memory Game with five themes.
 
 Education: Computer Science Engineering, Vignana Bharathi Engineering College, 2019 to 2023.

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
-import answerLight from "../images/projects/clausewise-answer-light.webp";
-import answerDark from "../images/projects/clausewise-answer-dark.webp";
-import policiesLight from "../images/projects/clausewise-policies-light.webp";
-import policiesDark from "../images/projects/clausewise-policies-dark.webp";
-import homeLight from "../images/projects/clausewise-home-light.webp";
-import homeDark from "../images/projects/clausewise-home-dark.webp";
+import answerLight from "../images/projects/policypadho-answer-light.webp";
+import answerDark from "../images/projects/policypadho-answer-dark.webp";
+import policiesLight from "../images/projects/policypadho-policies-light.webp";
+import policiesDark from "../images/projects/policypadho-policies-dark.webp";
+import homeLight from "../images/projects/policypadho-home-light.webp";
+import homeDark from "../images/projects/policypadho-home-dark.webp";
 import ticTacToe from "../images/projects/games-tic-tac-toe.webp";
 import mindGame from "../images/projects/games-mind.webp";
 import memoryGame from "../images/projects/games-memory.webp";
@@ -14,9 +14,9 @@ import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 import { EASE } from "../lib/motion";
 
-const clauseWise = {
-  live: "https://clausewise-ruby.vercel.app",
-  code: "https://github.com/Shashi5657/clausewise#readme",
+const policyPadho = {
+  live: "https://policypadho.vercel.app",
+  code: "https://github.com/Shashi5657/policypadho#readme",
   tech: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL + pgvector", "RAG", "Docker"],
   // Each view has a light and a dark picture, so it matches the theme of this site.
   views: [
@@ -24,19 +24,19 @@ const clauseWise = {
       name: "The answer",
       light: answerLight,
       dark: answerDark,
-      alt: "ClauseWise answers whether knee surgery is covered, next to the policy page with the exact sentence highlighted",
+      alt: "PolicyPadho answers whether knee surgery is covered, next to the policy page with the exact sentence highlighted",
     },
     {
       name: "The policies",
       light: policiesLight,
       dark: policiesDark,
-      alt: "The ClauseWise library of health and term insurance policies",
+      alt: "The PolicyPadho library of health and term insurance policies",
     },
     {
       name: "The home page",
       light: homeLight,
       dark: homeDark,
-      alt: "The ClauseWise home page: ask your policy, read the clause",
+      alt: "The PolicyPadho home page: ask your policy, read the clause",
     },
   ],
   steps: [
@@ -124,7 +124,7 @@ const Screens = ({ views, live }) => {
         href={live}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open ClauseWise"
+        aria-label="Open PolicyPadho"
         className="relative block aspect-[8/5] overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-2)] shadow-2xl"
       >
         <AnimatePresence initial={false}>
@@ -142,7 +142,7 @@ const Screens = ({ views, live }) => {
         </AnimatePresence>
       </a>
 
-      <div role="group" aria-label="ClauseWise pictures" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+      <div role="group" aria-label="PolicyPadho pictures" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
         {views.map(({ name }, i) => (
           <button
             key={name}
@@ -163,13 +163,13 @@ const Screens = ({ views, live }) => {
   );
 };
 
-const ClauseWise = () => (
+const PolicyPadho = () => (
   <Reveal as="article" className="mt-16 md:mt-20">
     <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
-      <Screens views={clauseWise.views} live={clauseWise.live} />
+      <Screens views={policyPadho.views} live={policyPadho.live} />
 
       <div>
-        <h3 className="font-display text-3xl font-bold text-[var(--text)] md:text-4xl">ClauseWise</h3>
+        <h3 className="font-display text-3xl font-bold text-[var(--text)] md:text-4xl">PolicyPadho</h3>
         <p className="mt-4 text-lg leading-relaxed text-[var(--text)]">
           Ask an insurance policy a question in plain words. Get the answer, the page, and the exact
           sentence that proves it.
@@ -179,16 +179,16 @@ const ClauseWise = () => (
           In 72 of 72 test questions, the search found the right clause.
         </p>
         <div className="mt-6">
-          <Tech items={clauseWise.tech} />
+          <Tech items={policyPadho.tech} />
         </div>
         <div className="mt-8">
-          <Links name="ClauseWise" live={clauseWise.live} code={clauseWise.code} />
+          <Links name="PolicyPadho" live={policyPadho.live} code={policyPadho.code} />
         </div>
       </div>
     </div>
 
     <ol className="mt-12 grid gap-8 border-t border-[var(--border-strong)] pt-8 md:grid-cols-3 md:gap-10">
-      {clauseWise.steps.map(({ title, text }, i) => (
+      {policyPadho.steps.map(({ title, text }, i) => (
         <li key={title}>
           <h4 className="font-display text-lg font-semibold text-[var(--text)]">
             <span className="text-[var(--accent)]">{i + 1}.</span> {title}
@@ -245,7 +245,7 @@ const Portfolio = () => (
         title="Things I've built"
         subtitle="Both are live. Open them, or read how they work on GitHub."
       />
-      <ClauseWise />
+      <PolicyPadho />
       <GameHub />
       <Reveal className="mt-12 text-center">
         <a
