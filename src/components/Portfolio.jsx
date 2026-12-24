@@ -7,6 +7,9 @@ import policiesLight from "../images/projects/policypadho-policies-light.webp";
 import policiesDark from "../images/projects/policypadho-policies-dark.webp";
 import homeLight from "../images/projects/policypadho-home-light.webp";
 import homeDark from "../images/projects/policypadho-home-dark.webp";
+import billResult from "../images/projects/billmilan-result.webp";
+import billCheck from "../images/projects/billmilan-check.webp";
+import billHome from "../images/projects/billmilan-home.webp";
 import ticTacToe from "../images/projects/games-tic-tac-toe.webp";
 import mindGame from "../images/projects/games-mind.webp";
 import memoryGame from "../images/projects/games-memory.webp";
@@ -15,6 +18,11 @@ import Reveal from "./ui/Reveal";
 import { EASE } from "../lib/motion";
 
 const policyPadho = {
+  name: "PolicyPadho",
+  intro:
+    "Ask an insurance policy a question in plain words. Get the answer, the page, and the exact sentence that proves it.",
+  detail:
+    "It reads 15 real health and term policies from Indian insurers, or one you upload privately. In 72 of 72 test questions, the search found the right clause.",
   live: "https://policypadho.vercel.app",
   code: "https://github.com/Shashi5657/policypadho#readme",
   tech: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL + pgvector", "RAG", "Docker"],
@@ -51,6 +59,49 @@ const policyPadho = {
     {
       title: "Check",
       text: "Code looks for each quote in the policy itself. If it isn't there, the point is removed.",
+    },
+  ],
+};
+
+const billMilan = {
+  name: "BillMilan",
+  intro:
+    "Small shops in India can lose tax credit when a supplier doesn't report a bill. BillMilan reads photos of the bills and shows what is missing or wrong.",
+  detail:
+    "In a test with 13 invented bills, the AI misread two tax numbers. The checks caught both, and no wrong bill got through.",
+  live: "https://billmilan.vercel.app",
+  code: "https://github.com/Shashi5657/billmilan#readme",
+  tech: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Vision AI", "GitHub Actions"],
+  // BillMilan has one look, so there is one picture for both themes.
+  views: [
+    {
+      name: "The result",
+      light: billResult,
+      alt: "BillMilan shows ₹26,421 of tax credit at risk and asks whether two similar bills are the same",
+    },
+    {
+      name: "The check",
+      light: billCheck,
+      alt: "A bill photo next to the values the AI read, with a wrong GST number marked in red",
+    },
+    {
+      name: "The home page",
+      light: billHome,
+      alt: "The BillMilan home page: did your supplier report your bill?",
+    },
+  ],
+  steps: [
+    {
+      title: "Read",
+      text: "The AI only copies what is printed on the photo. Photos wait in a queue that survives a server crash.",
+    },
+    {
+      title: "Check",
+      text: "Code checks the tax number, the date and the sums. If something is off, a person decides.",
+    },
+    {
+      title: "Compare",
+      text: "Clear rules, not AI, compare the bills with the government's list and give a reason for every result.",
     },
   ],
 };
@@ -114,7 +165,7 @@ const Tech = ({ items }) => (
   </ul>
 );
 
-const Screens = ({ views, live }) => {
+const Screens = ({ name, views, live }) => {
   const [current, setCurrent] = useState(0);
   const view = views[current];
 
@@ -124,7 +175,7 @@ const Screens = ({ views, live }) => {
         href={live}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open PolicyPadho"
+        aria-label={`Open ${name}`}
         className="relative block aspect-[8/5] overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-2)] shadow-2xl"
       >
         <AnimatePresence initial={false}>
@@ -136,16 +187,18 @@ const Screens = ({ views, live }) => {
             transition={{ duration: 0.4, ease: EASE }}
             className="absolute inset-0"
           >
-            <img src={view.light} alt={view.alt} loading="lazy" className="h-full w-full object-cover dark:hidden" />
-            <img src={view.dark} alt={view.alt} loading="lazy" className="hidden h-full w-full object-cover dark:block" />
+            <img src={view.light} alt={view.alt} loading="lazy" className={`h-full w-full object-cover ${view.dark ? "dark:hidden" : ""}`} />
+            {view.dark && (
+              <img src={view.dark} alt={view.alt} loading="lazy" className="hidden h-full w-full object-cover dark:block" />
+            )}
           </motion.div>
         </AnimatePresence>
       </a>
 
-      <div role="group" aria-label="PolicyPadho pictures" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-        {views.map(({ name }, i) => (
+      <div role="group" aria-label={`${name} pictures`} className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+        {views.map((v, i) => (
           <button
-            key={name}
+            key={v.name}
             type="button"
             aria-pressed={i === current}
             onClick={() => setCurrent(i)}
@@ -155,7 +208,7 @@ const Screens = ({ views, live }) => {
                 : "text-[var(--text-muted)] hover:text-[var(--text)]"
             }`}
           >
-            {name}
+            {v.name}
           </button>
         ))}
       </div>
@@ -163,32 +216,32 @@ const Screens = ({ views, live }) => {
   );
 };
 
-const PolicyPadho = () => (
-  <Reveal as="article" className="mt-16 md:mt-20">
-    <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
-      <Screens views={policyPadho.views} live={policyPadho.live} />
+const Project = ({ name, intro, detail, live, code, tech, views, steps, flip }) => (
+  <Reveal as="article" className="mt-16 md:mt-28 md:first-of-type:mt-20">
+    <div
+      className={`grid items-center gap-10 lg:gap-14 ${
+        flip ? "lg:grid-cols-[1fr_1.45fr]" : "lg:grid-cols-[1.45fr_1fr]"
+      }`}
+    >
+      <div className={flip ? "lg:order-last" : ""}>
+        <Screens name={name} views={views} live={live} />
+      </div>
 
       <div>
-        <h3 className="font-display text-3xl font-bold text-[var(--text)] md:text-4xl">PolicyPadho</h3>
-        <p className="mt-4 text-lg leading-relaxed text-[var(--text)]">
-          Ask an insurance policy a question in plain words. Get the answer, the page, and the exact
-          sentence that proves it.
-        </p>
-        <p className="mt-3 leading-relaxed text-[var(--text-muted)]">
-          It reads 15 real health and term policies from Indian insurers, or one you upload privately.
-          In 72 of 72 test questions, the search found the right clause.
-        </p>
+        <h3 className="font-display text-3xl font-bold text-[var(--text)] md:text-4xl">{name}</h3>
+        <p className="mt-4 text-lg leading-relaxed text-[var(--text)]">{intro}</p>
+        <p className="mt-3 leading-relaxed text-[var(--text-muted)]">{detail}</p>
         <div className="mt-6">
-          <Tech items={policyPadho.tech} />
+          <Tech items={tech} />
         </div>
         <div className="mt-8">
-          <Links name="PolicyPadho" live={policyPadho.live} code={policyPadho.code} />
+          <Links name={name} live={live} code={code} />
         </div>
       </div>
     </div>
 
     <ol className="mt-12 grid gap-8 border-t border-[var(--border-strong)] pt-8 md:grid-cols-3 md:gap-10">
-      {policyPadho.steps.map(({ title, text }, i) => (
+      {steps.map(({ title, text }, i) => (
         <li key={title}>
           <h4 className="font-display text-lg font-semibold text-[var(--text)]">
             <span className="text-[var(--accent)]">{i + 1}.</span> {title}
@@ -243,9 +296,10 @@ const Portfolio = () => (
       <SectionHeading
         eyebrow="Projects"
         title="Things I've built"
-        subtitle="Both are live. Open them, or read how they work on GitHub."
+        subtitle="All three are live. Open them, or read how they work on GitHub."
       />
-      <PolicyPadho />
+      <Project {...policyPadho} />
+      <Project {...billMilan} flip />
       <GameHub />
       <Reveal className="mt-12 text-center">
         <a
