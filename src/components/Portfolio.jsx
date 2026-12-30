@@ -10,6 +10,9 @@ import homeDark from "../images/projects/policypadho-home-dark.webp";
 import billResult from "../images/projects/billmilan-result.webp";
 import billCheck from "../images/projects/billmilan-check.webp";
 import billHome from "../images/projects/billmilan-home.webp";
+import kaamToday from "../images/projects/kaamdiary-today.webp";
+import kaamQuestions from "../images/projects/kaamdiary-questions.webp";
+import kaamNotes from "../images/projects/kaamdiary-notes.webp";
 import ticTacToe from "../images/projects/games-tic-tac-toe.webp";
 import mindGame from "../images/projects/games-mind.webp";
 import memoryGame from "../images/projects/games-memory.webp";
@@ -102,6 +105,49 @@ const billMilan = {
     {
       title: "Compare",
       text: "Clear rules, not AI, compare the bills with the government's list and give a reason for every result.",
+    },
+  ],
+};
+
+const kaamDiary = {
+  name: "KaamDiary",
+  intro:
+    "Every new client project gave me notes, questions for the client, work for the day and small fixes for later. They ended up in different apps, so I built one place for all of them, project by project.",
+  detail:
+    "You can try it without an account. Each visitor gets a private demo with sample projects, and it ends after a day.",
+  live: "https://kaamdiary.vercel.app",
+  code: "https://github.com/Shashi5657/KaamDiary#readme",
+  tech: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Better Auth", "Tailwind CSS", "Playwright"],
+  // KaamDiary has one look, so there is one picture for both themes.
+  views: [
+    {
+      name: "Today",
+      light: kaamToday,
+      alt: "The KaamDiary Today page, with late and due to-dos from three projects",
+    },
+    {
+      name: "The questions",
+      light: kaamQuestions,
+      alt: "Open questions in a bakery project, with filters for the client, the designer and a senior developer",
+    },
+    {
+      name: "The notes",
+      light: kaamNotes,
+      alt: "Meeting notes, brand details and an order table saved in a project",
+    },
+  ],
+  steps: [
+    {
+      title: "Note",
+      text: "Save what was agreed in a meeting as simple text or markdown, by typing or by speaking.",
+    },
+    {
+      title: "Ask",
+      text: "Keep each open question with the person who can answer it. Before a call, show only theirs.",
+    },
+    {
+      title: "Do",
+      text: "Low priority fixes wait in a long term list. Today shows what is late or due in every project.",
     },
   ],
 };
@@ -296,10 +342,11 @@ const Portfolio = () => (
       <SectionHeading
         eyebrow="Projects"
         title="Things I've built"
-        subtitle="All three are live. Open them, or read how they work on GitHub."
+        subtitle="All four are live. Open them, or read how they work on GitHub."
       />
       <Project {...policyPadho} />
       <Project {...billMilan} flip />
+      <Project {...kaamDiary} />
       <GameHub />
       <Reveal className="mt-12 text-center">
         <a
